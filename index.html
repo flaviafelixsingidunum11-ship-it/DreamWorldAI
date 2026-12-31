@@ -1,72 +1,29 @@
-<!doctype html>
-<html lang="sr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171326">
-<link rel="manifest" href="manifest.webmanifest">
-<title>DreamWorld AI</title>
+<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11101b"><link rel="manifest" href="manifest.webmanifest"><title>DreamWorld AI</title>
 <style>
-:root{color-scheme:dark;--bg:#11101b;--panel:#1d1a2c;--muted:#aaa5bd;--accent:#a78bfa;--line:#332d48}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171326,#0e0d16);color:#f7f4ff;font:15px system-ui,Arial,sans-serif}
-header{padding:22px 18px 14px;position:sticky;top:0;background:#171326ed;backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;font-size:22px;letter-spacing:.2px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
-nav{display:flex;gap:8px;padding:12px 14px;overflow:auto;background:#151222}
-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#ddd7ef;padding:10px 14px;border-radius:22px}
-nav button.active{background:var(--accent);color:#171326;border-color:var(--accent);font-weight:700}
-main{padding:16px;max-width:720px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.45}
-label{display:block;color:#d8d2e8;font-size:13px;margin:12px 0 6px}
-input,select,textarea{width:100%;background:#12101d;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;font:inherit}
-button.primary{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#171326;font-weight:800;margin-top:14px;width:100%}
-.card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:10px}
-.avatar{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#604b93,#d18aa9);display:grid;place-items:center;font-size:23px}
-.card small{display:block;color:var(--muted);margin-top:3px}
-.chatlog{min-height:190px;max-height:42vh;overflow:auto;padding:10px;background:#12101d;border-radius:12px}
-.msg{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;line-height:1.4}.bot{background:#2b2540}.me{background:#55418a;margin-left:auto}
-.notice{font-size:12px;color:#aaa5bd;margin-top:12px}
-.hidden{display:none}
-</style>
-</head>
-<body>
-<header><div class="brand">DreamWorld <span>AI</span></div><div class="sub">Tvoj prostor za kreiranje virtuelnih likova</div></header>
-<nav>
-<button class="active" data-tab="home">Početna</button><button data-tab="create">Napravi lik</button><button data-tab="chat">Razgovor</button><button data-tab="gallery">Moji likovi</button>
-</nav>
+*{box-sizing:border-box}body{margin:0;background:#11101b;color:#f7f3fb;font:15px system-ui}header{padding:18px;background:#191725;border-bottom:1px solid #393246;position:sticky;top:0}.logo{font-size:21px;font-weight:850}.logo b{color:#e8a6c6}nav{display:flex;overflow:auto;gap:5px;padding:9px;background:#151320;position:sticky;top:58px}nav button{background:#252131;border:0;border-radius:20px;color:#ddd;padding:10px 13px;white-space:nowrap}nav button.on{background:#e8a6c6;color:#211722}main{max-width:720px;margin:auto;padding:15px}.page{display:none}.page.on{display:block}.hero,.box,.tile{background:#201d2c;border:1px solid #3c354b;border-radius:17px;padding:16px;margin-bottom:13px}.hero{background:radial-gradient(circle at 90% 10%,#704c68,#201d2c 60%)}h1{font-size:27px;margin:8px 0}h2{font-size:18px;margin:0 0 12px}p{color:#b7b0c4;line-height:1.5}label{display:block;font-size:12px;color:#ddd5e5;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #40394d;background:#13111c;color:white;font:inherit}.btn{width:100%;padding:12px;border:0;border-radius:11px;background:linear-gradient(100deg,#e8a6c6,#bda4ef);font-weight:800;margin-top:12px;color:#201722}.secondary{background:#393147;color:white}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{text-align:center;cursor:pointer}.symbol{font-size:38px;color:#e8a6c6}.item{padding:12px;border:1px solid #40394d;border-radius:12px;margin:8px 0}.chat{height:40vh;overflow:auto;background:#13111c;padding:10px;border-radius:12px}.msg{padding:10px;border-radius:12px;margin:7px 0;max-width:90%;background:#332c42}.user{margin-left:auto;background:#694b68}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.note{font-size:11px;color:#aaa2b6}
+</style></head><body>
+<header><div class="logo">DreamWorld <b>AI</b></div></header>
+<nav><button class="on" data-p="home">Otkrij</button><button data-p="create">Kreiraj lik</button><button data-p="chatpage">Razgovori</button><button data-p="media">Slike/video</button><button data-p="memory">Memorija</button><button data-p="settings">Profil</button></nav>
 <main>
-<section id="home" class="tab">
-<div class="panel"><h2>Dobro došao u DreamWorld AI</h2><p>Kreiraj sopstvene virtuelne likove, sačuvaj njihove profile i započni razgovor.</p><button class="primary" onclick="showTab('create')">＋ Kreiraj prvi lik</button></div>
-<div class="panel"><h2>Šta je dostupno u ovoj probnoj verziji?</h2><p>✓ Kreiranje i čuvanje profila likova<br>✓ Podešavanje izgleda i osobina<br>✓ Lokalni demo-razgovor<br>✓ Čuvanje podataka na uređaju</p><p class="notice">AI generisanje slika i pravi AI razgovor još nisu povezani. Za njih je potreban poseban model ili servis.</p></div>
-</section>
-<section id="create" class="tab hidden">
-<div class="panel"><h2>Napravi novi lik</h2>
-<label>Ime lika</label><input id="name" placeholder="Npr. Mia">
-<label>Pol</label><select id="gender"><option>Ženski</option><option>Muški</option><option>Drugo</option></select>
-<label>Izgled</label><textarea id="look" rows="3" placeholder="Npr. smeđa kosa, plave oči, sportski stil..."></textarea>
-<label>Karakter</label><textarea id="personality" rows="3" placeholder="Npr. duhovita, ljubazna, samouverena..."></textarea>
-<button class="primary" onclick="saveCharacter()">Sačuvaj lika</button></div>
-</section>
-<section id="chat" class="tab hidden">
-<div class="panel"><h2>Razgovor</h2><label>Izaberi lika</label><select id="chatCharacter"></select>
-<div class="chatlog" id="chatlog"><div class="msg bot">Zdravo! Izaberi lika i napiši poruku da isprobaš demo-razgovor.</div></div>
-<label>Tvoja poruka</label><input id="message" placeholder="Napiši poruku..." onkeydown="if(event.key==='Enter')sendMessage()">
-<button class="primary" onclick="sendMessage()">Pošalji</button>
-<p class="notice">Ovo je lokalni demo, nije povezan sa pravim AI modelom.</p></div>
-</section>
-<section id="gallery" class="tab hidden"><div class="panel"><h2>Moji likovi</h2><div id="characters"><p>Još nema sačuvanih likova.</p></div></div></section>
-</main>
-<script>
-const tabs=[...document.querySelectorAll('.tab')], nav=[...document.querySelectorAll('nav button')];
-function showTab(id){tabs.forEach(x=>x.classList.toggle('hidden',x.id!==id));nav.forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='gallery')render();if(id==='chat')updateSelect()}
-nav.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function getChars(){try{return JSON.parse(localStorage.getItem('dw_chars')||'[]')}catch(e){return []}}
-function saveCharacter(){let name=document.querySelector('#name').value.trim();if(!name){alert('Unesi ime lika.');return}
-let c={id:Date.now(),name,gender:gender.value,look:look.value,personality:personality.value};
-let a=getChars();a.push(c);localStorage.setItem('dw_chars',JSON.stringify(a));['name','look','personality'].forEach(id=>document.getElementById(id).value='');alert('Lik je sačuvan!');showTab('gallery')}
-function render(){let a=getChars(),box=document.querySelector('#characters');box.innerHTML='';if(!a.length){box.innerHTML='<p>Još nema sačuvanih likova.</p>';return}a.forEach(c=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="avatar">✦</div><div><b></b><small></small></div>';d.querySelector('b').textContent=c.name;d.querySelector('small').textContent=c.gender+' · '+(c.look||'Bez opisa');box.appendChild(d)})}
-function updateSelect(){let s=document.querySelector('#chatCharacter'),a=getChars(),old=s.value;s.innerHTML='';a.forEach(c=>{let o=document.createElement('option');o.value=c.id;o.textContent=c.name;s.appendChild(o)});if(old)s.value=old}
-function sendMessage(){let input=document.querySelector('#message'),v=input.value.trim();if(!v)return;let log=document.querySelector('#chatlog'),c=getChars().find(x=>String(x.id)===chatCharacter.value);let u=document.createElement('div');u.className='msg me';u.textContent=v;log.appendChild(u);let r=document.createElement('div');r.className='msg bot';r.textContent=c?`Ja sam ${c.name}. Ovo je probna verzija aplikacije — pravi AI odgovor ćemo povezati u sledećoj fazi.`:'Prvo napravi lika u odeljku „Napravi lik“.';log.appendChild(r);input.value='';log.scrollTop=log.scrollHeight}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();updateSelect();
-</script>
-</body></html>
+<section class="page on" id="home"><div class="hero"><small style="color:#e8a6c6">TVOJ AI SVET</small><h1>Upoznaj likove. Kreiraj svoju priču.</h1><p>Oblikuj izgled, ličnost i pozadinsku priču svog virtuelnog saputnika.</p><button class="btn" onclick="go('create')">＋ Napravi svog lika</button></div><h2>Tvoji likovi</h2><div id="homeList"></div><div class="grid"><div class="tile" onclick="go('create')"><div class="symbol">✧</div>Kreator likova</div><div class="tile" onclick="go('chatpage')"><div class="symbol">♡</div>AI razgovori</div><div class="tile" onclick="go('media')"><div class="symbol">▧</div>Studio slika</div><div class="tile" onclick="go('memory')"><div class="symbol">◷</div>Memorija</div></div></section>
+<section class="page" id="create"><h1>Kreator likova</h1><p>Izaberi izgled, ličnost, glas i priču.</p><div class="box"><h2>1. Izgled</h2><label>Ime</label><input id="name" placeholder="Mia"><div class="row"><div><label>Pol</label><select id="gender"><option>Ženski</option><option>Muški</option><option>Drugo</option></select></div><div><label>Stil</label><select id="style"><option>Realističan</option><option>Anime</option><option>Fantazija</option><option>Ilustracija</option></select></div></div><div class="row"><div><label>Kosa</label><input id="hair" placeholder="Smeđa"></div><div><label>Oči</label><input id="eyes" placeholder="Plave"></div></div><label>Građa i odeća</label><input id="body" placeholder="Vitka, elegantan stil..."><label>Detaljan izgled</label><textarea id="appearance" rows="2"></textarea></div><div class="box"><h2>2. Ličnost i odnos</h2><label>Osobine</label><input id="traits" placeholder="Duhovita, ljubazna..."><label>Zanimanje</label><input id="job"><label>Odnos</label><select id="relation"><option>Prijateljstvo</option><option>Romansa</option><option>Avanturistički saputnik</option><option>Kreativni saradnik</option><option>Mentor</option></select><label>Glas / način govora</label><input id="voice" placeholder="Topao, smiren..."></div><div class="box"><h2>3. Priča i uputstva</h2><label>Biografija</label><textarea id="story" rows="3"></textarea><label>Kako razgovara?</label><textarea id="instructions" rows="3"></textarea><button class="btn" onclick="create()">Sačuvaj lika</button></div></section>
+<section class="page" id="chatpage"><h1>Razgovori</h1><div class="box"><label>Izaberi lika</label><select id="chatWho" onchange="drawChat()"></select><div id="chatlog" class="chat"></div><div class="row"><input id="message" placeholder="Napiši poruku..." onkeydown="if(event.key==='Enter')send()"><button class="btn" style="width:65px" onclick="send()">➤</button></div><button class="btn secondary" onclick="pin()">Sačuvaj poslednju poruku u memoriju</button></div><p class="note">Trenutno je ovo demo-razgovor. Pravi AI model još nije povezan.</p></section>
+<section class="page" id="media"><h1>Studio slika i videa</h1><div class="box"><label>Lik</label><select id="mediaWho"></select><label>Vrsta</label><select id="mediaType"><option>Portret / selfie</option><option>Nova odeća</option><option>Nova scena</option><option>Video scena</option></select><label>Opis</label><textarea id="prompt" rows="4" placeholder="Opiši scenu, pozu, odeću i osvetljenje..."></textarea><button class="btn" onclick="prep()">Pripremi zahtev</button><div id="mediaResult" class="item">Ovde će biti prikazani generisani mediji.</div></div><p class="note">Generator slike/video još nije povezan; ovaj ekran je priprema interfejsa.</p></section>
+<section class="page" id="memory"><h1>Memorija lika</h1><div class="box"><label>Lik</label><select id="memoryWho" onchange="drawMemory()"></select><label>Nova uspomena</label><textarea id="memoryText" rows="3"></textarea><button class="btn" onclick="addMemory()">Sačuvaj uspomenu</button><div id="memoryList"></div></div></section>
+<section class="page" id="settings"><h1>Profil i podešavanja</h1><div class="box"><p>DreamWorld AI čuva likove, razgovore i uspomene lokalno na ovom uređaju.</p><label>Ime profila</label><input id="profile" placeholder="Tvoje ime"><p class="note">Ne unosi lozinke ili osetljive lične podatke. Za naloge i sinhronizaciju potreban je backend.</p></div></section>
+</main><script>
+const $=x=>document.getElementById(x),load=()=>JSON.parse(localStorage.getItem('dw2')||'[]'),save=a=>localStorage.setItem('dw2',JSON.stringify(a));
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===id));refresh()}
+document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>go(x.dataset.p));
+function current(id){return load().find(x=>String(x.id)===$(id).value)}
+function fill(id,a){let s=$(id),old=s.value;s.innerHTML='';a.forEach(c=>{let o=document.createElement('option');o.value=c.id;o.textContent=c.name;s.append(o)});if(a.some(c=>String(c.id)===old))s.value=old}
+function create(){let n=$('name').value.trim();if(!n)return alert('Unesi ime lika.');let c={id:Date.now(),name:n,gender:$('gender').value,style:$('style').value,hair:$('hair').value,eyes:$('eyes').value,body:$('body').value,appearance:$('appearance').value,traits:$('traits').value,job:$('job').value,relation:$('relation').value,voice:$('voice').value,story:$('story').value,instructions:$('instructions').value,chat:[],mem:[]};let a=load();a.push(c);save(a);alert('Lik je sačuvan.');go('chatpage')}
+function refresh(){let a=load();['chatWho','mediaWho','memoryWho'].forEach(id=>fill(id,a));$('homeList').innerHTML='';a.forEach(c=>{let e=document.createElement('div');e.className='item';e.textContent='✧ '+c.name+' · '+c.style+' · '+c.relation;$('homeList').append(e)});drawChat();drawMemory()}
+function drawChat(){let c=current('chatWho'),l=$('chatlog');l.innerHTML='';if(!c){l.textContent='Prvo napravi lika.';return}(c.chat||[]).forEach(m=>{let e=document.createElement('div');e.className='msg '+m.role;e.textContent=m.text;l.append(e)});if(!c.chat.length)l.textContent='Zdravo! Ja sam '+c.name+'. Ovo je probni razgovor.';l.scrollTop=l.scrollHeight}
+function send(){let c=current('chatWho'),v=$('message').value.trim();if(!c||!v)return;c.chat.push({role:'user',text:v},{role:'ai',text:'('+c.name+' · demo) Razumem. Kada povežemo pravi AI model, odgovaraću u skladu sa svojim karakterom i našom pričom.'});save(load().map(x=>x.id===c.id?c:x));$('message').value='';drawChat()}
+function pin(){let c=current('chatWho');if(!c||!c.chat.length)return;c.mem.push(c.chat[c.chat.length-2]?.text||'Sačuvana poruka');save(load().map(x=>x.id===c.id?c:x));drawMemory()}
+function addMemory(){let c=current('memoryWho'),v=$('memoryText').value.trim();if(!c||!v)return;c.mem.push(v);save(load().map(x=>x.id===c.id?c:x));$('memoryText').value='';drawMemory()}
+function drawMemory(){let c=current('memoryWho');$('memoryList').innerHTML='';(c?.mem||[]).forEach(t=>{let e=document.createElement('div');e.className='item';e.textContent=t;$('memoryList').append(e)})}
+function prep(){let c=current('mediaWho');$('mediaResult').textContent=c?'Zahtev za '+c.name+' je pripremljen. AI generator nije povezan.':'Prvo napravi lika.'}
+refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
